@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agency Growth Playbook | Premium Edition</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e3a8a;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; }
+
+        header { text-align: center; margin-bottom: 60px; }
+        header h1 { font-size: 2.5rem; font-weight: 800; color: var(--primary-dark); margin-bottom: 10px; }
+        header p { color: var(--text-muted); font-size: 1.1rem; }
+
+        /* --- ORIGINAL 3-COLUMN CARD LAYOUT --- */
+        .idea-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.08);
+            padding: 50px;
+            display: grid;
+            grid-template-columns: 1fr 1.8fr 1fr;
+            gap: 50px;
+            align-items: start;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 60px;
+        }
+
+        @media (max-width: 900px) {
+            .idea-card { grid-template-columns: 1fr; gap: 30px; padding: 30px; }
+        }
+
+        .section-title {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .card-tag {
+            display: inline-block;
+            background: #dbeafe;
+            color: var(--primary-dark);
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        h2 { font-size: 2rem; margin-bottom: 20px; color: var(--text-main); line-height: 1.2; }
+        p { margin-bottom: 15px; color: #334155; font-size: 1.05rem; }
+        p strong { color: var(--text-main); }
+
+        /* --- VISUAL DEMO AREA (CSS SHAPES) --- */
+        .visual-demo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #f1f5f9;
+            border-radius: 16px;
+            padding: 40px 20px;
+            min-height: 300px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+
+        /* SHAPE 1: Phone & Waves (Cold Calling) */
+        .shape-phone { width: 50px; height: 90px; background: var(--text-main); border-radius: 10px; position: relative; z-index: 2; }
+        .shape-phone::before { content: ''; position: absolute; top: 10px; left: 5px; right: 5px; bottom: 15px; background: var(--primary); border-radius: 6px; }
+        .shape-wave { position: absolute; border: 3px solid var(--primary); border-radius: 50%; opacity: 0; animation: ripple 2.5s infinite ease-out; }
+        .w1 { width: 80px; height: 80px; top: 30%; left: 50%; transform: translate(-50%, -50%); animation-delay: 0s; }
+        .w2 { width: 130px; height: 130px; top: 30%; left: 50%; transform: translate(-50%, -50%); animation-delay: 0.6s; }
+        .shape-target { margin-top: 40px; width: 60px; height: 60px; border-radius: 50%; background: conic-gradient(var(--danger) 0deg 90deg, white 90deg 180deg, var(--danger) 180deg 270deg, white 270deg 360deg); position: relative; }
+        .shape-target::after { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 20px; height: 20px; background: var(--danger); border-radius: 50%; border: 3px solid white; }
+
+        /* SHAPE 2: Screen & Magnifier (Loom Audit) */
+        .shape-screen { width: 100px; height: 70px; background: var(--text-main); border-radius: 8px; position: relative; border: 4px solid #cbd5e1; }
+        .shape-screen::after { content: ''; position: absolute; bottom: -15px; left: 50%; transform: translateX(-50%); width: 40px; height: 10px; background: #cbd5e1; border-radius: 0 0 4px 4px; }
+        .shape-play { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 0; height: 0; border-top: 10px solid transparent; border-bottom: 10px solid transparent; border-left: 16px solid white; z-index: 2; }
+        .shape-magnifier { position: absolute; bottom: -10px; right: -10px; width: 35px; height: 35px; border: 4px solid var(--primary); border-radius: 50%; background: rgba(37, 99, 235, 0.1); }
+        .shape-magnifier::after { content: ''; position: absolute; bottom: -8px; right: -8px; width: 4px; height: 12px; background: var(--primary); transform: rotate(-45deg); }
+
+        /* SHAPE 3: Mic & Sound (LinkedIn Voice) */
+        .shape-mic { width: 30px; height: 50px; background: var(--primary); border-radius: 15px 15px 8px 8px; position: relative; z-index: 2; }
+        .shape-mic::after { content: ''; position: absolute; bottom: -15px; left: 50%; transform: translateX(-50%); width: 14px; height: 20px; border: 3px solid var(--primary); border-top: none; border-radius: 0 0 10px 10px; }
+        .shape-voice-wave { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: flex; gap: 4px; align-items: center; height: 40px; }
+        .bar { width: 4px; background: var(--success); border-radius: 2px; animation: sound 1s infinite ease-in-out alternate; }
+        .b1 { height: 10px; animation-delay: 0s; } .b2 { height: 25px; animation-delay: 0.2s; } .b3 { height: 40px; animation-delay: 0.4s; } .b4 { height: 25px; animation-delay: 0.6s; } .b5 { height: 10px; animation-delay: 0.8s; }
+
+        /* SHAPE 4: Door & Footsteps (Physical Drop-in) */
+        .shape-door-frame { width: 80px; height: 120px; border: 4px solid var(--text-main); border-bottom: none; border-radius: 8px 8px 0 0; position: relative; }
+        .shape-door { width: 100%; height: 100%; background: var(--primary-dark); border-radius: 6px 6px 0 0; position: relative; transform-origin: left; animation: openDoor 3s infinite ease-in-out; }
+        .shape-knob { position: absolute; right: 10px; top: 50%; width: 8px; height: 8px; background: #fbbf24; border-radius: 50%; }
+        .shape-footstep { position: absolute; bottom: -30px; left: 50%; transform: translateX(-50%); display: flex; gap: 15px; }
+        .foot { width: 12px; height: 18px; background: var(--text-muted); border-radius: 6px 6px 4px 4px; opacity: 0; animation: step 2s infinite; }
+        .f1 { animation-delay: 0s; } .f2 { animation-delay: 0.5s; } .f3 { animation-delay: 1s; }
+
+        /* SHAPE 5: Broken Gear & Lightbulb (Mystery Shopper) */
+        .shape-gear { width: 60px; height: 60px; background: var(--text-muted); border-radius: 50%; position: relative; animation: spin 4s infinite linear; }
+        .shape-gear::before, .shape-gear::after { content: ''; position: absolute; background: var(--text-muted); }
+        .shape-gear::before { width: 100%; height: 20px; top: 20px; left: 0; border-radius: 4px; }
+        .shape-gear::after { width: 20px; height: 100%; top: 0; left: 20px; border-radius: 4px; }
+        .shape-crack { position: absolute; top: 50%; left: 50%; width: 40px; height: 4px; background: var(--danger); transform: translate(-50%, -50%) rotate(45deg); z-index: 3; border-radius: 2px; }
+        .shape-bulb { position: absolute; top: -40px; left: 50%; transform: translateX(-50%); width: 30px; height: 30px; background: #fbbf24; border-radius: 50% 50% 10% 10%; animation: glow 2s infinite alternate; }
+        .shape-bulb::after { content: ''; position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%); width: 16px; height: 10px; background: #94a3b8; border-radius: 0 0 4px 4px; }
+
+        /* ANIMATIONS */
+        @keyframes ripple { 0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0.8; } 100% { transform: translate(-50%, -50%) scale(1.5); opacity: 0; } }
+        @keyframes sound { 0% { height: 10px; } 100% { height: 40px; } }
+        @keyframes openDoor { 0%, 100% { transform: perspective(200px) rotateY(0deg); } 50% { transform: perspective(200px) rotateY(-30deg); } }
+        @keyframes step { 0%, 100% { opacity: 0; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-5px); } }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        @keyframes glow { 0% { box-shadow: 0 0 5px #fbbf24; } 100% { box-shadow: 0 0 20px #fbbf24, 0 0 40px #f59e0b; } }
+
+        /* --- METRICS CHART --- */
+        .chart-container { display: flex; flex-direction: column; gap: 25px; }
+        .metric { display: flex; flex-direction: column; gap: 8px; }
+        .metric-header { display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 700; color: var(--text-main); }
+        .bar-track { width: 100%; height: 12px; background: #e2e8f0; border-radius: 6px; overflow: hidden; }
+        .bar-fill { height: 100%; border-radius: 6px; transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1); }
+        .fill-diff { background: var(--warning); }
+        .fill-roi { background: var(--success); }
+        .fill-fit { background: var(--primary); }
+        
+        .manager-note {
+            margin-top: 10px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary);
+            font-style: italic;
+        }
+
+        .visual-caption {
+            margin-top: 25px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-align: center;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Agency Growth Playbook</h1>
+        <p>Premium Client Acquisition Strategies for the Algerian Market</p>
+    </header>
+
+    <!-- IDEA 1 -->
+    <div class="idea-card">
+        <div class="visual-demo">
+            <div class="shape-phone"></div>
+            <div class="shape-wave w1"></div>
+            <div class="shape-wave w2"></div>
+            <div class="shape-target"></div>
+            <div class="visual-caption">Direct Signal → Cutting Noise → Hitting Target</div>
+        </div>
+        <div class="explanation">
+            <span class="card-tag">Phase 1: Outbound Direct Hustle</span>
+            <h2>1. Cold Calling (The Classic)</h2>
+            <div class="section-title">The Psychology</div>
+            <p><strong>Pattern Interrupt & Reciprocity.</strong> Everyone expects a generic email. Almost no one expects a polite, well-researched phone call. By leading with value rather than a pitch, you trigger a psychological debt of reciprocity.</p>
+            <div class="section-title">The Execution (Algiers Context)</div>
+            <p>Do not sell the service; <strong>sell the meeting</strong>. Target traditional businesses in Hydra, Sidi Yahia, or Bab Ezzouar. </p>
+            <p><em>Script:</em> "Hello [Name], I’m calling because I tried to use your booking system today and it failed. I help businesses in Algiers fix this exact leak so they stop losing customers. Do you have 10 minutes on Thursday for me to show you how?"</p>
+        </div>
+        <div class="chart-container">
+            <div class="section-title">Strategy Metrics</div>
+            <div class="metric">
+                <div class="metric-header"><span>Difficulty</span><span>7/10</span></div>
+                <div class="bar-track"><div class="bar-fill fill-diff" style="width: 70%"></div></div>
+                <small style="color: var(--text-muted);">Requires thick skin & fluent French/Arabic.</small>
+            </div>
+            <div class="metric">
+                <div class="metric-header"><span>ROI Potential</span><span>8.5/10</span></div>
+                <div class="bar-track"><div class="bar-fill fill-roi" style="width: 85%"></div></div>
+                <small style="color: var(--text-muted);">High conversion for high-ticket deals.</small>
+            </div>
+            <div class="metric">
+                <div class="metric-header"><span>Agency Fit</span><span>9/10</span></div>
+                <div class="bar-track"><div class="bar-fill fill-fit" style="width: 90%"></div></div>
+                <small style="color: var(--text-muted);">Perfect for hungry, high-hustle teams.</small>
+            </div>
+            <div class="manager-note"><strong>Manager's Note:</strong> Track your dials. 100 calls = 10 conversations = 2 meetings = 1 closed deal. It is a math game, not magic.</div>
+        </div>
+    </div>
+
+    <!-- IDEA 2 -->
+    <div class="idea-card">
+        <div class="visual-demo">
+            <div class="shape-screen"><div class="shape-play"></div></div>
+            <div class="shape-magnifier"></div>
+            <div class="visual-caption">Visual Proof → Identifying Flaws → Offering Clarity</div>
+        </div>
+        <div class="explanation">
+            <span class="card-tag">Phase 1: Outbound Direct Hustle</span>
+            <h2>2. Personalized Loom Video Audits</h2>
+            <div class="section-title">The Psychology</div>
+            <p><strong>Reciprocity & Ego.</strong> Showing a business owner their own digital flaws, paired with an immediate, free solution, creates a powerful psychological debt. They feel obligated to reply.</p>
+            <div class="section-title">The Execution (Algiers Context)</div>
+            <p>Record a 3-minute screen-share video tearing down a local restaurant's website or Google Maps profile. Keep it under 3 minutes.</p>
+            <p><em>Execution:</em> Email it with the subject: "Video for [Owner Name] - Found a leak in your site". Do not attach a PDF; a video feels personal and high-effort.</p>
+        </div>
+        <div class="chart-container">
+            <div class="section-title">Strategy Metrics</div>
+            <div class="metric">
+                <div class="metric-header"><span>Difficulty</span><span>4/10</span></div>
+                <div class="bar-track"><div class="bar-fill fill-diff" style="width: 40%"></div></div>
+                <small style="color: var(--text-muted);">Low barrier to entry, highly scalable.</small>
+            </div>
+            <div class="metric">
+                <div class="metric-header"><span>ROI Potential</span><span>9/10</span></div>
+                <div class="bar-track"><div class="bar-fill fill-roi" style="width: 90%"></div></div>
+                <small style="color: var(--text-muted);">Extremely high reply rates (15-25%).</small>
+            </div>
+            <div class="metric">
+                <div class="metric-header"><span>Agency Fit</span><span>10/10</span></div>
+                <div class="bar-track"><div class="bar-fill fill-fit" style="width: 100%"></div></div>
+                <small style="color: var(--text-muted);">Perfect showcase of your web expertise.</small>
+            </div>
+            <div class="manager-note"><strong>Manager's Note:</strong> The first 15 seconds of the video must mention their business name and a specific, visible error. No generic intros.</div>
+        </div>
+    </div>
+
+    <!-- IDEA 3 -->
+    <div class="idea-card">
+        <div class="visual-demo">
+            <div class="shape-mic"></div>
+            <div class="shape-voice-wave">
+                <div class="bar b1"></div><div class="bar b2"></div><div class="bar b3"></div><div class="bar b4"></div><div class="bar b5"></div>
+            </div>
+            <div class="visual-caption">Human Voice → Breaking Text Fatigue → Building Trust</div>
+        </div>
+        <div class="explanation">
+            <span class="card-tag">Phase 1: Outbound Direct Hustle</span>
+            <h2>3. LinkedIn Voice Notes</h2>
+            <div class="section-title">The Psychology</div>
+            <p><strong>Humanization.</strong> Text DMs are scanned and ignored. A 30-second voice note proves you are a real, confident, and respectful human being, bypassing the "spam" filter in their brain.</p>
+            <div class="section-title">The Execution (Algiers Context)</div>
+            <p>Target Algerian CEOs and Founders on LinkedIn. Send a personalized connection request. Once accepted, send a voice note immediately.</p>
+            <p><em>Script:</em> "Salam [Name], loved your recent post on local logistics. I noticed your current website isn't mobile-optimized, which is likely costing you B2B leads. Happy to share a quick, free fix if you're open to it."</p>
+        </div>
+        <div class="chart-container">
+            <div class="section-title">Strategy Metrics</div>
+            <div class="metric">
+                <div class="metric-header"><span>Difficulty</span><span>5/10</span></div>
+                <div class="bar-track"><div class="bar-fill fill-diff" style="width: 50%"></div></div>
+                <small style="color: var(--text-muted);">Requires good audio quality and confidence.</small>
+            </div>
+            <div class="metric">
+                <div class="metric-header"><span>ROI Potential</span><span>8/10</span></div>
+                <div class="bar-track"><div class="bar-fill fill-roi" style="width: 80%"></div></div>
+                <small style="color: var(--text-muted);">High engagement from senior decision-makers.</small>
+            </div>
+            <div class="metric">
+                <div class="metric-header"><span>Agency Fit</span><span>8/10</span></div>
+                <div class="bar-track"><div class="bar-fill fill-fit" style="width: 80%"></div></div>
+                <small style="color: var(--text-muted);">Great for B2B automation and web services.</small>
+            </div>
+            <div class="manager-note"><strong>Manager's Note:</strong> Keep it under 45 seconds. Smile while you speak; it genuinely changes the tone of your voice and builds subconscious rapport.</div>
+        </div>
+    </div>
+
+    <!-- IDEA 4 -->
+    <div class="idea-card">
+        <div class="visual-demo">
+            <div class="shape-door-frame">
+                <div class="shape-door"><div class="shape-knob"></div></div>
+            </div>
+            <div class="shape-footstep">
+                <div class="foot f1"></div><div class="foot f2"></div><div class="foot f3"></div>
+            </div>
+            <div class="visual-caption">Physical Presence → Overcoming Digital Noise → Direct Access</div>
+        </div>
+        <div class="explanation">
+            <span class="card-tag">Phase 1: Outbound Direct Hustle</span>
+            <h2>4. Physical Drop-ins</h2>
+            <div class="section-title">The Psychology</div>
+            <p><strong>Proximity Bias.</strong> It is exponentially harder to rudely dismiss someone standing professionally in front of you than it is to delete an email. Presence commands respect.</p>
+            <div class="section-title">The Execution (Algiers Context)</div>
+            <p>Walk into businesses in high-end commercial hubs like Sidi Yahia, Hydra, or Les Annassers. Dress sharply (business casual minimum).</p>
+            <p><em>Execution:</em> Ask for the owner, not the manager. "I'm a local tech partner. I have a 2-minute idea to save your team 10 hours a week. Do you have a brief moment, or should I come back?"</p>
+        </div>
+              <div class="chart-container">
+            <div class="section-title">Strategy Metrics</div>
+            <div class="metric">
+                <div class="metric-header"><span>Difficulty</span><span>4/10</span></div>
+                <div class="bar-track"><div class="bar-fill fill-diff" style="width: 40%"></div></div>
+                <small style="color: var(--text-muted);">Easy to execute, requires zero special tools.</small>
+            </div>
+            <div class="metric">
+                <div class="metric-header"><span>ROI Potential</span><span>9/10</span></div>
+                <div class="bar-track"><div class="bar-fill fill-roi" style="width: 90%"></div></div>
+                <small style="color: var(--text-muted);">Highly compelling, hard for owners to ignore.</small>
+            </div>
+            <div class="metric">
+                <div class="metric-header"><span>Agency Fit</span><span>10/10</span></div>
+                <div class="bar-track"><div class="bar-fill fill-fit" style="width: 100%"></div></div>
+                <small style="color: var(--text-muted);">Directly highlights the value of your automations.</small>
+            </div>
+            <div class="manager-note"><strong>Manager's Note:</strong> Always include a screenshot or a brief recording of the failure in your email. Evidence eliminates denial.</div>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
